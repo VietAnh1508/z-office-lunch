@@ -1,7 +1,7 @@
 ---
 id: 072
 title: Layer the rounds core module
-status: approved
+status: in_review
 depends_on: [071]
 parallelizable_with: []
 epic: layered-api-refactor
@@ -36,6 +36,25 @@ Files: `modules/rounds/*`, `modules/submissions/repository.ts`, trimmed `routes/
 
 ## Implementation Log
 
+- Red commit: `a23f442` (`pnpm test apps/api/src/modules/rounds` -> 12 failing across `repository.test.ts` and `service.test.ts`, 57 relocated HTTP tests passing).
+- Green commit: `63ceee4` (`pnpm test apps/api/src/modules/rounds` -> all passing: 7 files, 69 tests).
+- Full unit test suite (`pnpm test`): 59 test files, 696 tests passing.
+- E2E suite (`pnpm test:e2e`): 19 passed (24.5s).
+- `pnpm lint`: 0 errors (3 pre-existing warnings in `apps/web`).
+- Relocated tests from `apps/api/src/routes/rounds.test.ts` (all 57 moved word-for-word, none merged or dropped):
+  - `modules/rounds/controller-create.test.ts` (16 `it`s, 360 lines): `POST /` create, `auto-curation on round create` (4 `it`s), `POST` validation errors (7 `it`s), `GET` list + `:id` + 404 + 500 (3 `it`s).
+  - `modules/rounds/controller-status.test.ts` (11 `it`s, 245 lines): `round status transitions` (open, zero-item 400, 409 another open, close, revert to draft, invalid status, 404).
+  - `modules/rounds/controller-delete-validation.test.ts` (16 `it`s, 287 lines): `round deletion` (6 `it`s) + `round update` status/id/deadline/restaurant validation (10 `it`s).
+  - `modules/rounds/controller-update.test.ts` (8 `it`s, 388 lines): `round update` deadline-only, restaurant purge, and submission ref/note clearing.
+  - `modules/rounds/controller-update-curation.test.ts` (6 `it`s, 234 lines): `auto-curation on restaurant change`.
+- Kept in `apps/api/src/routes/rounds.test.ts` (84 `it`s): `round menu items`, `public round view`, `public rounds list` (including `GET /api/rounds/public` regression guard), and `submissions`.
+- New layer tests: `modules/rounds/repository.test.ts` (5 `it`s), `modules/rounds/service.test.ts` (7 `it`s), `modules/submissions/repository.test.ts` (3 `it`s).
+
 ## Plan Deviations
 
+- Split the delete+update HTTP tests into three files (`controller-delete-validation.test.ts`, `controller-update.test.ts`, `controller-update-curation.test.ts`) instead of one or two so every test file stays under ~400 lines (max 388).
+- `pnpm` commands in this environment required `pnpm_config_pm_on_fail=ignore` because pnpm 11.17.0 refused to download `pnpm@11.9.0` without network / offline registry verification.
+
 ## Review Notes
+
+- Code review subagent (`git diff main...HEAD`, `a23f442`..`63ceee4`): **No code defects or rule violations found.** Verified all Task 072 Acceptance Criteria, `.claude/rules/api-layers.md` layer boundaries and test-move protocol, and `.claude/rules/api-error-handling.md` (`withDb`, `ERROR_MESSAGES`, and legacy `routes/rounds.ts` cleanup). Bookkeeping note to fill in `Implementation Log` addressed in this commit.
