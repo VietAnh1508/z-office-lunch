@@ -39,6 +39,7 @@ Files: `modules/rounds/*`, `modules/submissions/repository.ts`, trimmed `routes/
 - Red commit: `a23f442` (`pnpm test apps/api/src/modules/rounds` -> 12 failing across `repository.test.ts` and `service.test.ts`, 57 relocated HTTP tests passing).
 - Green commit: `63ceee4` (`pnpm test apps/api/src/modules/rounds` -> all passing: 7 files, 69 tests).
 - Full unit test suite (`pnpm test`): 59 test files, 696 tests passing.
+- E2E suite (`pnpm test:e2e`): 19 passed (24.5s).
 - `pnpm lint`: 0 errors (3 pre-existing warnings in `apps/web`).
 - Relocated tests from `apps/api/src/routes/rounds.test.ts` (all 57 moved word-for-word, none merged or dropped):
   - `modules/rounds/controller-create.test.ts` (16 `it`s, 360 lines): `POST /` create, `auto-curation on round create` (4 `it`s), `POST` validation errors (7 `it`s), `GET` list + `:id` + 404 + 500 (3 `it`s).
@@ -52,7 +53,6 @@ Files: `modules/rounds/*`, `modules/submissions/repository.ts`, trimmed `routes/
 ## Plan Deviations
 
 - Split the delete+update HTTP tests into three files (`controller-delete-validation.test.ts`, `controller-update.test.ts`, `controller-update-curation.test.ts`) instead of one or two so every test file stays under ~400 lines (max 388).
-- `pnpm test:e2e` could not complete locally because Playwright's Chromium headless shell binary (`chrome-headless-shell`) is not installed in `~/Library/Caches/ms-playwright` on this machine (18 e2e specs failed at `browserType.launch`, 1 passed).
 - `pnpm` commands in this environment required `pnpm_config_pm_on_fail=ignore` because pnpm 11.17.0 refused to download `pnpm@11.9.0` without network / offline registry verification.
 
 ## Review Notes
