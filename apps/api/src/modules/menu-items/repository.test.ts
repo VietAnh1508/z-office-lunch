@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { useTestDb } from "../../test/db";
 import {
   deactivateActiveForRestaurant,
+  findById,
   findByIdInRestaurant,
   findRestaurantById,
   findWithPreset,
@@ -17,6 +18,13 @@ import {
 
 describe("menu-items repository", () => {
   const db = useTestDb();
+
+  it("findById returns the menu item or null", async () => {
+    const r = await seedRestaurant(db, { name: "Pho 24" });
+    const item = await seedMenuItem(db, { restaurantId: r!.id, name: "Pho" });
+    expect(await findById(db, item!.id)).toMatchObject({ id: item!.id, name: "Pho" });
+    expect(await findById(db, 999999)).toBeNull();
+  });
 
   it("findRestaurantById returns the restaurant or null", async () => {
     const r = await seedRestaurant(db, { name: "Pho 24" });

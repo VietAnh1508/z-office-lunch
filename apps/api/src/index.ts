@@ -6,6 +6,7 @@ import { employeesRoute } from "./modules/employees/controller";
 import { sizePresetsRoute } from "./modules/size-presets/controller";
 import { menuItemsRoute } from "./modules/menu-items/controller";
 import { restaurantsRoute } from "./modules/restaurants/controller";
+import { roundMenuItemsRoute } from "./modules/round-menu-items/controller";
 import { roundsControllerRoute } from "./modules/rounds/controller";
 import { roundsRoute } from "./routes/rounds";
 
@@ -19,6 +20,7 @@ app.route("/api/employees", employeesRoute);
 // (still in routes/rounds.ts) is not swallowed by `GET /:id`.
 app.route("/api/rounds", roundsRoute);
 app.route("/api/rounds", roundsControllerRoute);
+app.route("/api/rounds", roundMenuItemsRoute);
 app.route("/api/size-presets", sizePresetsRoute);
 
 app.get("/api/health", async (c) => {
