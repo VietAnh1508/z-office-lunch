@@ -5,6 +5,10 @@ import type { DbOrTx, Tx } from "../../lib/db-types";
 export type MenuItemRow = typeof menuItems.$inferSelect;
 export type RestaurantRow = typeof restaurants.$inferSelect;
 
+export async function findById(_db: DbOrTx, _itemId: number): Promise<MenuItemRow | null> {
+  throw new Error("not implemented");
+}
+
 export async function findRestaurantById(
   db: DbOrTx,
   restaurantId: number,
