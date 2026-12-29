@@ -1,7 +1,7 @@
 ---
 id: 072
 title: Layer the rounds core module
-status: in_review
+status: done
 depends_on: [071]
 parallelizable_with: []
 epic: layered-api-refactor
