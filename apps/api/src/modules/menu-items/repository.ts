@@ -5,8 +5,9 @@ import type { DbOrTx, Tx } from "../../lib/db-types";
 export type MenuItemRow = typeof menuItems.$inferSelect;
 export type RestaurantRow = typeof restaurants.$inferSelect;
 
-export async function findById(_db: DbOrTx, _itemId: number): Promise<MenuItemRow | null> {
-  throw new Error("not implemented");
+export async function findById(db: DbOrTx, itemId: number): Promise<MenuItemRow | null> {
+  const [row] = await db.select().from(menuItems).where(eq(menuItems.id, itemId));
+  return row ?? null;
 }
 
 export async function findRestaurantById(
